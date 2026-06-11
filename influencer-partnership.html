@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인플루언서 제휴 관리 | 페이히어 마케팅</title>
+<style>
+:root {
+  --brand:#FF4E00;--brand-light:#FFF1EC;--brand-dark:#CC3E00;
+  --text1:#1A1A1A;--text2:#6B7280;--text3:#9CA3AF;
+  --border:#E5E7EB;--border2:#D1D5DB;
+  --bg:#F3F4F6;--white:#FFFFFF;
+  --green:#059669;--green-light:#ECFDF5;--green-border:#A7F3D0;
+  --amber:#D97706;--amber-light:#FFFBEB;
+  --blue:#2563EB;--blue-light:#EFF6FF;--blue-border:#BFDBFE;
+  --red:#DC2626;--red-light:#FEF2F2;
+  --r:8px;--rl:12px;--rxl:16px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --sh2:0 4px 16px rgba(0,0,0,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* HEADER */
+.hd{background:var(--white);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:200}
+.hd-logo{display:flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer}
+.logo-sq{width:28px;height:28px;background:var(--brand);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.logo-sq svg{width:17px;height:17px;fill:white}
+.logo-name{font-size:15px;font-weight:700;color:var(--text1);letter-spacing:-.3px}
+.logo-sep{color:var(--border2);margin:0 2px}
+.logo-sub{font-size:13px;color:var(--text2);font-weight:500}
+.hd-right{display:flex;align-items:center;gap:8px}
+.btn-sm{background:none;border:1px solid var(--border2);border-radius:var(--r);padding:6px 14px;font-size:13px;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-sm:hover{background:var(--bg);color:var(--text1)}
+
+/* ===================== DASHBOARD ===================== */
+.db-wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.db-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.db-title{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.db-sub{font-size:14px;color:var(--text2);margin-top:2px}
+.btn-new{display:flex;align-items:center;gap:7px;background:var(--brand);border:none;border-radius:var(--r);padding:10px 20px;font-size:14px;font-weight:700;color:white;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(255,78,0,.3);transition:all .15s;white-space:nowrap}
+.btn-new:hover{background:var(--brand-dark)}
+.btn-new svg{width:16px;height:16px;stroke:white;fill:none;stroke-width:2.5}
+
+/* STAT CARDS */
+.db-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;box-shadow:var(--sh)}
+.stat-label{font-size:12px;color:var(--text2);font-weight:500;margin-bottom:6px}
+.stat-val{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.stat-val.brand{color:var(--brand)}
+.stat-val.green{color:var(--green)}
+.stat-val.amber{color:var(--amber)}
+
+/* FILTER BAR */
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.filter-bar.product-bar{margin-bottom:16px}
+.filter-chip{padding:5px 14px;border-radius:20px;border:1px solid var(--border2);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;background:var(--white);transition:all .15s;user-select:none}
+.filter-chip:hover{border-color:var(--brand);color:var(--brand)}
+.filter-chip.on{background:var(--brand-light);border-color:var(--brand);color:var(--brand);font-weight:600}
+.filter-chip.p-card.on{background:#EFF6FF;border-color:#2563EB;color:#1D4ED8}
+.filter-chip.p-table.on{background:#ECFDF5;border-color:#059669;color:#065F46}
+.filter-chip.p-agency.on{background:#F5F3FF;border-color:#7C3AED;color:#6D28D9}
+.filter-chip.p-etc.on{background:#F3F4F6;border-color:#9CA3AF;color:#6B7280}
+.filter-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.5px;white-space:nowrap}
+.search-wrap{margin-left:auto;position:relative}
+.search-wrap input{padding:6px 12px 6px 32px;border:1px solid var(--border2);border-radius:20px;font-size:13px;font-family:inherit;outline:none;color:var(--text1);width:200px;transition:all .15s}
+.search-wrap input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-light);width:240px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--text3);fill:none;stroke-width:2;pointer-events:none}
+
+/* PRODUCT BADGE */
+.prod-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.pb-card{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.pb-table{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.pb-agency{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE}
+.pb-etc{background:#F3F4F6;color:#6B7280;border:1px solid #E5E7EB}
+
+/* PARTNERSHIP LIST */
+.list-header{display:grid;grid-template-columns:1.8fr 100px 80px 90px 110px 80px 44px;gap:12px;padding:8px 16px;font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--border);margin-bottom:4px}
+.pcard{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:16px;margin-bottom:8px;display:grid;grid-template-columns:1.8fr 100px 80px 90px 110px 80px 44px;gap:12px;align-items:center;cursor:pointer;transition:all .15s;box-shadow:var(--sh)}
+.pcard:hover{border-color:var(--brand);box-shadow:var(--sh2);transform:translateY(-1px)}
+.pcard-name{font-size:15px;font-weight:600;color:var(--text1);display:flex;flex-direction:column;gap:2px}
+.pcard-insta{font-size:12px;color:var(--text2);font-weight:400}
+.pcard-product{font-size:13px;color:var(--text2)}
+.pcard-date{font-size:12px;color:var(--text3)}
+.step-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.step-badge.s0{background:#F3F4F6;color:#6B7280}
+.step-badge.s1{background:#EFF6FF;color:#2563EB}
+.step-badge.s2{background:#FFF7ED;color:#C2410C}
+.step-badge.s3{background:#FFFBEB;color:#B45309}
+.step-badge.s4{background:#F0FDF4;color:#15803D}
+.step-badge.s5{background:var(--green-light);color:var(--green)}
+.step-badge.done{background:var(--green-light);color:var(--green)}
+.pcard-actions{display:flex;justify-content:flex-end;gap:6px}
+.btn-icon{background:none;border:none;cursor:pointer;padding:5px;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:background .15s;color:var(--text3)}
+.btn-icon:hover{background:var(--bg)}
+.btn-icon.del:hover{background:var(--red-light);color:var(--red)}
+.btn-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:64px 20px;color:var(--text2)}
+.empty-icon{width:56px;height:56px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.empty-icon svg{width:28px;height:28px;stroke:var(--text3);fill:none;stroke-width:1.5}
+.empty h3{font-size:16px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.empty p{font-size:14px;margin-bottom:20px}
+
+/* ===================== WIZARD ===================== */
+.wz-wrap{max-width:700px;margin:0 auto;padding:24px 20px 80px}
+
+/* BACK BAR */
+.back-bar{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.btn-back{display:flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--text2);font-family:inherit;padding:6px 0;transition:color .15s}
+.btn-back:hover{color:var(--brand)}
+.btn-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.back-name{font-size:14px;color:var(--text3);margin-left:4px}
+.autosave-badge{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--green);background:var(--green-light);border:1px solid var(--green-border);border-radius:20px;padding:3px 10px}
+.autosave-badge svg{width:12px;height:12px;stroke:var(--green);fill:none;stroke-width:2.5}
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1A1A1A;color:white;font-size:13px;font-weight:600;padding:10px 20px;border-radius:30px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2.5}
+
+/* STEPPER */
+.stepper{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:18px 22px;margin-bottom:20px;box-shadow:var(--sh)}
+.step-track{display:flex;align-items:center}
+.step-node{display:flex;flex-direction:column;align-items:center;flex:1;cursor:pointer}
+.step-circ{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border:2px solid var(--border);background:var(--white);color:var(--text3);transition:all .2s;position:relative;z-index:2}
+.step-node.active .step-circ{border-color:var(--brand);background:var(--brand);color:white;box-shadow:0 0 0 4px var(--brand-light)}
+.step-node.done .step-circ{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.step-lbl{font-size:11px;color:var(--text3);margin-top:5px;text-align:center;white-space:nowrap;font-weight:500}
+.step-node.active .step-lbl{color:var(--brand);font-weight:700}
+.step-node.done .step-lbl{color:var(--green)}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 -2px;margin-top:-20px;z-index:1;transition:background .2s}
+.step-line.done{background:var(--green)}
+.step-info{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.step-inf-l{font-size:13px;color:var(--text2)}
+.step-inf-l strong{color:var(--text1)}
+.step-pct{font-size:13px;font-weight:700;color:var(--brand)}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:26px;box-shadow:var(--sh);margin-bottom:16px}
+
+/* STEP HEADER */
+.step-hd{margin-bottom:18px}
+.step-tag{display:inline-flex;align-items:center;background:var(--brand-light);color:var(--brand);font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.step-ttl{font-size:20px;font-weight:700;letter-spacing:-.3px;margin-bottom:3px}
+.step-dsc{font-size:14px;color:var(--text2)}
+
+/* GUIDE */
+.guide{background:var(--blue-light);border:1px solid var(--blue-border);border-radius:var(--r);padding:13px 15px;margin-bottom:22px}
+.guide-t{font-size:12px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:5px;margin-bottom:5px;letter-spacing:.3px}
+.guide-t svg{width:13px;height:13px;stroke:var(--blue);fill:none;stroke-width:2}
+.guide-b{font-size:13px;color:#1E40AF;line-height:1.65}
+.guide-b a{color:#1D4ED8}
+.guide-b strong{font-weight:700}
+
+/* FORM */
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--text1);margin-bottom:5px}
+label .req{color:var(--brand);margin-left:2px}
+label .opt{color:var(--text3);font-weight:400;font-size:12px;margin-left:3px}
+input[type=text],input[type=date],input[type=email],select,textarea{width:100%;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--r);font-size:14px;font-family:inherit;color:var(--text1);background:var(--white);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-light)}
+textarea{resize:vertical;min-height:72px;line-height:1.6}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
+::placeholder{color:var(--text3)}
+.hint{font-size:12px;color:var(--amber);display:flex;align-items:center;gap:4px;margin-top:5px}
+.hint svg{width:13px;height:13px;stroke:var(--amber);fill:none;stroke-width:2;flex-shrink:0}
+
+/* CHIP */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:6px 14px;border-radius:20px;border:1.5px solid var(--border2);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;background:var(--white);transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{border-color:var(--brand);background:var(--brand-light);color:var(--brand);font-weight:600}
+
+/* CHECK LIST */
+.cl{display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .15s;user-select:none}
+.ci:hover{border-color:var(--border2);background:#FAFAFA}
+.ci.on{border-color:var(--green);background:var(--green-light)}
+.ci-ctas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ci-cta-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--blue);background:var(--blue-light);border:1px solid var(--blue-border);text-decoration:none;transition:all .15s;user-select:none}
+.ci-cta-btn:hover{background:#DBEAFE;color:#1D4ED8}
+.ci-cta-btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.cbox{width:21px;height:21px;border-radius:5px;border:2px solid var(--border2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:var(--white);transition:all .15s}
+.ci.on .cbox{background:var(--green);border-color:var(--green)}
+.cbox svg{width:12px;height:12px;stroke:white;fill:none;display:none}
+.ci.on .cbox svg{display:block}
+.ci-content{flex:1}
+.ci-t{font-size:14px;font-weight:600;margin-bottom:1px}
+.ci-s{font-size:12px;color:var(--text2)}
+.ci.on .ci-t{color:var(--green)}
+
+/* NOTICE */
+.notice{background:var(--amber-light);border:1px solid #FDE68A;border-radius:var(--r);padding:9px 13px;font-size:13px;color:#92400E;display:flex;gap:7px;align-items:flex-start;margin-top:10px}
+.notice svg{width:14px;height:14px;flex-shrink:0;margin-top:1px;stroke:#92400E;fill:none;stroke-width:2}
+
+/* URL PASTE */
+.url-wrap{position:relative;margin-bottom:18px}
+.url-inp{width:100%;padding:10px 44px 10px 12px;border:1.5px dashed var(--border2);border-radius:var(--r);font-size:14px;font-family:inherit;color:var(--text1);background:#FAFAFA;outline:none;transition:all .15s}
+.url-inp:focus{border-color:var(--brand);border-style:solid;background:var(--white);box-shadow:0 0 0 3px var(--brand-light)}
+.url-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:var(--brand);border:none;border-radius:5px;width:30px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.url-btn:hover{background:var(--brand-dark)}
+.url-btn svg{width:13px;height:13px;stroke:white;fill:none;stroke-width:2.5}
+.url-res{display:flex;align-items:center;gap:7px;background:var(--green-light);border:1px solid var(--green-border);border-radius:var(--r);padding:7px 11px;font-size:13px;color:var(--green);margin-top:7px}
+.url-res svg{width:13px;height:13px;stroke:var(--green);fill:none;flex-shrink:0}
+.url-res a{color:var(--blue);text-decoration:none;margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap}
+.url-res a:hover{text-decoration:underline}
+.url-err{background:var(--red-light);border:1px solid #FECACA;border-radius:var(--r);padding:7px 11px;font-size:13px;color:#B91C1C;margin-top:7px}
+
+/* SECTION */
+.sec-lbl{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+.divider{margin:18px 0;border:none;border-top:1px solid var(--border)}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.btn-p{display:flex;align-items:center;gap:5px;background:none;border:1px solid var(--border2);border-radius:var(--r);padding:9px 16px;font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-p:hover{background:var(--bg);color:var(--text1)}
+.btn-p svg,.btn-n svg{width:15px;height:15px}
+.btn-n{display:flex;align-items:center;gap:7px;background:var(--brand);border:none;border-radius:var(--r);padding:9px 20px;font-size:14px;font-weight:700;color:white;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(255,78,0,.3);transition:all .15s}
+.btn-n:hover{background:var(--brand-dark)}
+.btn-n.green-btn{background:var(--green);box-shadow:0 2px 8px rgba(5,150,105,.3)}
+.btn-n.green-btn:hover{background:#047857}
+.nav-ctr{display:flex;align-items:center;gap:10px}
+.nav-cnt{font-size:13px;color:var(--text3)}
+
+/* DONE */
+.done-wrap{text-align:center;padding:12px 0 20px}
+.done-ic{width:60px;height:60px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done-ic svg{width:30px;height:30px;stroke:var(--green);fill:none;stroke-width:2.5}
+.done-ttl{font-size:21px;font-weight:700;margin-bottom:6px}
+.done-sub{font-size:14px;color:var(--text2);margin-bottom:22px}
+
+/* NOTION */
+.notion-card{background:#F7F6F3;border:1px solid #E8E4DE;border-radius:var(--r);padding:14px}
+.notion-hd{display:flex;align-items:center;gap:7px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #E8E4DE}
+.notion-hd span{font-size:14px;font-weight:700;color:#37352F}
+.notion-hd .nbadge{margin-left:auto;font-size:11px;font-weight:600;background:#E8E4DE;color:#787774;padding:2px 8px;border-radius:4px}
+.nrow{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid #EEE;font-size:13px}
+.nrow:last-child{border-bottom:none}
+.nkey{color:#787774;font-size:12px}
+.nval{color:#37352F;font-weight:500}
+.nval.done{display:inline-flex;align-items:center;gap:4px;background:var(--green-light);color:var(--green);padding:1px 7px;border-radius:4px;font-size:12px}
+.copy-blk{background:#1A1A1A;color:#E5E7EB;border-radius:var(--r);padding:15px 18px;font-size:13px;line-height:1.8;font-family:'SF Mono','Fira Code',monospace;text-align:left;white-space:pre-wrap;word-break:break-all;margin:14px 0;max-height:240px;overflow-y:auto}
+.btn-copy{width:100%;background:var(--white);border:1.5px solid var(--border2);border-radius:var(--r);padding:10px;font-size:14px;font-weight:600;color:var(--text1);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .15s}
+.btn-copy:hover{background:var(--bg)}
+.btn-copy.copied{background:var(--green-light);color:var(--green);border-color:var(--green-border)}
+.btn-copy svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.act-row{display:flex;gap:10px;margin-top:14px}
+.btn-2nd{flex:1;background:none;border:1.5px solid var(--border2);border-radius:var(--r);padding:9px;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+.btn-2nd:hover{background:var(--bg);color:var(--text1)}
+.btn-2nd svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+
+@media(max-width:600px){
+  .db-stats{grid-template-columns:1fr 1fr}
+  .list-header{display:none}
+  .pcard{grid-template-columns:1fr auto;grid-template-rows:auto auto}
+  .pcard-product,.pcard-date,.pcard-fee,.pcard-paydate{display:none}
+  .wz-wrap,.db-wrap{padding:14px 12px 80px}
+  .frow{grid-template-columns:1fr}
+  .step-lbl{display:none}
+  .card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-logo" onclick="showDashboard()">
+    <div class="logo-sq"><svg viewBox="0 0 20 20"><path d="M10 2C5.6 2 2 5.6 2 10s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 3c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3zm0 9.2c-2 0-3.8-1-4.9-2.5.7-1.1 1.9-1.7 4.9-1.7 3 0 4.2.6 4.9 1.7-1.1 1.5-2.9 2.5-4.9 2.5z"/></svg></div>
+    <span class="logo-name">payhere</span>
+    <span class="logo-sep">·</span>
+    <span class="logo-sub">인플루언서 제휴 관리</span>
+  </div>
+  <div class="hd-right" id="hdRight"></div>
+</header>
+
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STORAGE ─────────────────────────────────────────────
+const KEY = 'ph_partnerships_v2';
+let db = { list: [] };
+
+function loadDB() {
+  try { const s = localStorage.getItem(KEY); if (s) db = JSON.parse(s); } catch(e) {}
+  if (!Array.isArray(db.list)) db.list = [];
+}
+function saveDB() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {}
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function today() { return new Date().toISOString().slice(0,10); }
+function fmtDate(str) {
+  if (!str) return '—';
+  const d = new Date(str); if (isNaN(d)) return str;
+  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+}
+function timeAgo(str) {
+  if (!str) return '';
+  const diff = Math.floor((Date.now() - new Date(str)) / 60000);
+  if (diff < 1) return '방금 저장';
+  if (diff < 60) return diff + '분 전 저장';
+  const h = Math.floor(diff/60); if (h < 24) return h + '시간 전 저장';
+  return Math.floor(h/24) + '일 전 저장';
+}
+
+// ─── STATE ───────────────────────────────────────────────
+let view = 'dashboard'; // 'dashboard' | 'wizard'
+let activeId = null;
+let filterStep = 'all';
+let filterProduct = 'all';
+let searchQ = '';
+let saveTimer = null;
+
+function getActive() { return db.list.find(p => p.id === activeId); }
+function setData(key, val) {
+  const p = getActive(); if (!p) return;
+  p.data[key] = val;
+  scheduleSave();
+}
+function setCheck(id, val) {
+  const p = getActive(); if (!p) return;
+  p.checks[id] = val;
+  scheduleSave();
+}
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  clearTimeout(toastTimer);
+  t.innerHTML = `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>${msg}`;
+  t.classList.add('show');
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function saveNow(msg) {
+  clearTimeout(saveTimer);
+  const p = getActive();
+  if (p) { p.updatedAt = new Date().toISOString(); }
+  saveDB();
+  const badge = document.getElementById('saveBadge');
+  if (badge) badge.textContent = '방금 저장됨';
+  if (msg) showToast(msg);
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const p = getActive();
+    if (p) { p.updatedAt = new Date().toISOString(); }
+    saveDB();
+    const badge = document.getElementById('saveBadge');
+    if (badge) badge.textContent = '방금 저장됨';
+  }, 600);
+}
+
+// ─── STEP DEFINITIONS ────────────────────────────────────
+const STEPS = [
+  {short:'기본 정보', label:'기본 정보'},
+  {short:'일정·비용', label:'일정·비용'},
+  {short:'품의서', label:'품의서'},
+  {short:'계약', label:'계약'},
+  {short:'업로드', label:'업로드 확인'},
+  {short:'정산', label:'정산'},
+];
+const STEP_LABELS = ['기본 정보 입력','일정·비용 확정','품의서 상신','계약 진행','업로드 확인','정산 처리','완료'];
+
+// ─── SVG ICONS ───────────────────────────────────────────
+const I = {
+  check: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  arL: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
+  arR: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+  bulb: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/></svg>`,
+  ext: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  copy: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+  refresh: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+  save: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`,
+  warn: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  info: `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+  notion: `<svg viewBox="0 0 24 24" fill="#37352F" style="width:16px;height:16px"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933z"/></svg>`,
+};
+
+// ─── DASHBOARD ───────────────────────────────────────────
+function stepBadgeClass(step) {
+  if (step >= 6) return 'done';
+  return 's' + step;
+}
+function stepBadgeText(step) {
+  if (step >= 6) return '✅ 완료';
+  return ['기본 정보','일정·비용','품의서 상신','계약 진행','업로드 확인','정산 처리'][step];
+}
+
+function showDashboard() {
+  view = 'dashboard'; activeId = null; render();
+}
+function openPartnership(id) {
+  activeId = id; view = 'wizard'; render();
+}
+function newPartnership() {
+  const p = { id: uid(), name: '', insta: '', product: '', step: 0, createdAt: today(), updatedAt: new Date().toISOString(), data: {}, checks: {} };
+  db.list.unshift(p);
+  saveDB();
+  openPartnership(p.id);
+}
+function deletePartnership(id, e) {
+  e.stopPropagation();
+  const p = db.list.find(x => x.id === id);
+  const name = p?.data?.name || '이 항목';
+  if (!confirm(`"${name}" 제휴 건을 삭제할까요?\n삭제된 데이터는 복구할 수 없습니다.`)) return;
+  db.list = db.list.filter(x => x.id !== id);
+  saveDB();
+  render();
+}
+
+function prodBadge(raw, etc) {
+  const map = {
+    '카드단말기': 'pb-card',
+    '테이블오더': 'pb-table',
+    '에이전시':   'pb-agency',
+  };
+  const label = raw === '기타' ? (etc || '기타') : (raw || '—');
+  if (!raw) return `<span style="color:var(--text3);font-size:13px">—</span>`;
+  const cls = map[raw] || 'pb-etc';
+  return `<span class="prod-badge ${cls}">${label}</span>`;
+}
+
+function renderDashboard() {
+  const total = db.list.length;
+  const inProgress = db.list.filter(p => p.step > 0 && p.step < 6).length;
+  const done = db.list.filter(p => p.step >= 6).length;
+  const pending = db.list.filter(p => p.step === 0).length;
+
+  const filterSteps = [
+    {key:'all', label:'전체'},
+    {key:'0', label:'시작 전'},
+    {key:'progress', label:'진행 중'},
+    {key:'6', label:'완료'},
+  ];
+  const filterProds = [
+    {key:'all', label:'전체', cls:''},
+    {key:'카드단말기', label:'카드단말기', cls:' p-card'},
+    {key:'테이블오더', label:'테이블오더', cls:' p-table'},
+    {key:'에이전시', label:'에이전시', cls:' p-agency'},
+    {key:'기타', label:'기타', cls:' p-etc'},
+  ];
+
+  let list = [...db.list];
+  if (filterStep === '0') list = list.filter(p => p.step === 0);
+  else if (filterStep === '6') list = list.filter(p => p.step >= 6);
+  else if (filterStep === 'progress') list = list.filter(p => p.step > 0 && p.step < 6);
+  if (filterProduct !== 'all') list = list.filter(p => p.data?.product === filterProduct);
+  if (searchQ) {
+    const q = searchQ.toLowerCase();
+    list = list.filter(p => (p.data?.name||'').toLowerCase().includes(q) || (p.data?.insta||'').toLowerCase().includes(q) || (p.data?.product||'').toLowerCase().includes(q));
+  }
+
+  document.getElementById('hdRight').innerHTML = '';
+
+  const app = document.getElementById('app');
+  app.innerHTML = `<div class="db-wrap">
+    <div class="db-top">
+      <div>
+        <div class="db-title">인플루언서 제휴 현황</div>
+        <div class="db-sub">진행 중인 제휴 건을 관리하세요. 자동으로 저장됩니다.</div>
+      </div>
+      <button class="btn-new" onclick="newPartnership()">${I.plus} 새 제휴 시작</button>
+    </div>
+
+    <div class="db-stats">
+      <div class="stat-card"><div class="stat-label">전체</div><div class="stat-val">${total}</div></div>
+      <div class="stat-card"><div class="stat-label">진행 중</div><div class="stat-val brand">${inProgress}</div></div>
+      <div class="stat-card"><div class="stat-label">완료</div><div class="stat-val green">${done}</div></div>
+      <div class="stat-card"><div class="stat-label">시작 전</div><div class="stat-val amber">${pending}</div></div>
+    </div>
+
+    <div class="filter-bar">
+      ${filterSteps.map(f => `<span class="filter-chip${filterStep===f.key?' on':''}" onclick="setFilter('${f.key}')">${f.label}</span>`).join('')}
+      <div class="search-wrap">
+        ${I.search}
+        <input type="text" placeholder="이름, 계정 검색" value="${searchQ}" oninput="setSearch(this.value)" />
+      </div>
+    </div>
+    <div class="filter-bar product-bar">
+      <span class="filter-label">상품</span>
+      ${filterProds.map(f => `<span class="filter-chip${f.cls}${filterProduct===f.key?' on':''}" onclick="setProdFilter('${f.key}')">${f.label}</span>`).join('')}
+    </div>
+
+    ${list.length === 0 ? `
+      <div class="empty">
+        <div class="empty-icon">${I.plus}</div>
+        <h3>${total === 0 ? '아직 제휴 건이 없습니다' : '조건에 맞는 항목이 없습니다'}</h3>
+        <p>${total === 0 ? '새 제휴 시작 버튼으로 첫 번째 인플루언서를 추가해보세요.' : '필터 또는 검색 조건을 바꿔보세요.'}</p>
+        ${total === 0 ? `<button class="btn-new" style="display:inline-flex;margin:0 auto" onclick="newPartnership()">${I.plus} 새 제휴 시작</button>` : ''}
+      </div>
+    ` : `
+      <div class="list-header">
+        <span>인플루언서</span><span>홍보 상품</span><span>광고비</span><span>예상 지급일</span><span>단계</span><span>마지막 수정</span><span></span>
+      </div>
+      ${list.map(p => {
+        const name = p.data?.name || '이름 미입력';
+        const insta = p.data?.insta || '';
+        const rawProd = p.data?.product || '';
+        const badge = prodBadge(rawProd, p.data?.productEtc);
+        const manager = p.data?.manager || '';
+        const fee = p.data?.fee ? p.data.fee + '원' : '—';
+        const payDate = p.data?.payDate ? fmtDate(p.data.payDate) : '—';
+        const stepClass = stepBadgeClass(p.step);
+        const stepTxt = stepBadgeText(p.step);
+        const updated = timeAgo(p.updatedAt);
+        return `<div class="pcard" onclick="openPartnership('${p.id}')">
+          <div class="pcard-name">
+            ${name}
+            <span class="pcard-insta">${insta}${manager ? `<span style="margin-left:8px;color:var(--text3)">· 담당 ${manager}</span>` : ''}</span>
+          </div>
+          <div class="pcard-product">${badge}</div>
+          <div class="pcard-fee" style="font-size:13px;color:var(--text1);font-weight:500">${fee}</div>
+          <div class="pcard-paydate" style="font-size:12px;color:var(--text2)">${payDate}</div>
+          <div><span class="step-badge ${stepClass}">${stepTxt}</span></div>
+          <div class="pcard-date">${updated}</div>
+          <div class="pcard-actions">
+            <button class="btn-icon del" title="삭제" onclick="deletePartnership('${p.id}',event)">${I.trash}</button>
+          </div>
+        </div>`;
+      }).join('')}
+    `}
+  </div>`;
+}
+
+function setFilter(f) { filterStep = f; renderDashboard(); }
+function setProdFilter(f) { filterProduct = f; renderDashboard(); }
+function setSearch(q) { searchQ = q; renderDashboard(); }
+
+// ─── WIZARD ──────────────────────────────────────────────
+function collectFields() {
+  const p = getActive(); if (!p) return;
+  document.querySelectorAll('[data-field]').forEach(el => { p.data[el.dataset.field] = el.value; });
+}
+function D(k) { return getActive()?.data?.[k] || ''; }
+function C(k) { return getActive()?.checks?.[k] || false; }
+
+function guide(txt) {
+  return `<div class="guide"><div class="guide-t">${I.bulb} 지금 할 일</div><div class="guide-b">${txt}</div></div>`;
+}
+function fld(lbl, req, id, type, ph) {
+  const r = req ? '<span class="req">*</span>' : '<span class="opt">(선택)</span>';
+  const v = D(id);
+  if (type === 'textarea') return `<div class="field"><label>${lbl} ${r}</label><textarea data-field="${id}" placeholder="${ph||''}" oninput="setData('${id}',this.value)">${v}</textarea></div>`;
+  return `<div class="field"><label>${lbl} ${r}</label><input type="${type||'text'}" data-field="${id}" value="${v}" placeholder="${ph||''}" oninput="setData('${id}',this.value)" /></div>`;
+}
+function chip(group, val, label) {
+  const on = D(group) === val ? ' on' : '';
+  return `<span class="chip${on}" data-group="${group}" data-val="${val}" onclick="selChip(this)">${label}</span>`;
+}
+function selChip(el) {
+  const g = el.dataset.group;
+  document.querySelectorAll(`[data-group="${g}"]`).forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  setData(g, el.dataset.val);
+  if (g === 'product') {
+    const w = document.getElementById('etcWrap');
+    if (w) w.style.display = el.dataset.val === '기타' ? 'block' : 'none';
+  }
+}
+function ci(id, title, sub, ctaLinks) {
+  const on = C(id);
+  const ctaHtml = ctaLinks && ctaLinks.length
+    ? `<div class="ci-ctas">${ctaLinks.map(c => `<a href="${c.url}" target="_blank" class="ci-cta-btn" onclick="event.stopPropagation()">${I.ext} ${c.label}</a>`).join('')}</div>`
+    : '';
+  return `<div class="ci${on?' on':''}" id="ci_${id}" onclick="togCheck('${id}')">
+    <div class="cbox">${I.check}</div>
+    <div class="ci-content"><div class="ci-t">${title}</div><div class="ci-s">${sub}</div>${ctaHtml}</div>
+  </div>`;
+}
+function togCheck(id) {
+  const val = !C(id);
+  setCheck(id, val);
+  const el = document.getElementById('ci_' + id);
+  if (!el) return;
+  el.classList.toggle('on', val);
+  const svg = el.querySelector('.cbox svg');
+  if (svg) svg.style.display = val ? 'block' : 'none';
+}
+
+function parseInstaUrl(url) {
+  try {
+    const m = url.trim().match(/instagram\.com\/([a-zA-Z0-9._]+)/);
+    if (!m) return null;
+    const u = m[1];
+    if (['p','reel','reels','stories','explore','accounts','tv'].includes(u)) return null;
+    return { username: u, profileUrl: `https://www.instagram.com/${u}/` };
+  } catch(e) { return null; }
+}
+function applyInstaUrl() {
+  const inp = document.getElementById('instaUrlInput');
+  if (!inp) return;
+  const parsed = parseInstaUrl(inp.value);
+  const res = document.getElementById('urlRes');
+  if (!parsed) {
+    res.className = 'url-err'; res.style.display = 'block';
+    res.textContent = '유효한 인스타그램 URL이 아닙니다.'; return;
+  }
+  const at = '@' + parsed.username;
+  setData('insta', at); setData('instaProfileUrl', parsed.profileUrl);
+  const f = document.querySelector('[data-field="insta"]');
+  if (f) f.value = at;
+  const p = getActive(); if (p) { p.data.insta = at; p.data.instaProfileUrl = parsed.profileUrl; p.name = p.data.name || at; }
+  res.className = 'url-res'; res.style.display = 'flex';
+  res.innerHTML = `${I.check}<span><strong>${at}</strong> 계정명 자동 입력 완료. 팔로워 수는 직접 확인 후 입력해주세요.</span><a href="${parsed.profileUrl}" target="_blank">프로필 열기 ${I.ext}</a>`;
+  scheduleSave();
+}
+
+function calcFriday(dateStr) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr); if (isNaN(d)) return null;
+  d.setDate(d.getDate() - 7);
+  const dow = d.getDay();
+  d.setDate(d.getDate() - (dow >= 5 ? dow - 5 : dow + 2));
+  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+}
+function updatePayHint(val) {
+  const h = document.getElementById('payHint');
+  if (!h) return;
+  const f = calcFriday(val);
+  h.style.display = f ? 'flex' : 'none';
+  if (f) h.innerHTML = `${I.info}<span>지출결의서 상신 완료 기한: <strong>${f}(금) 오전</strong> 이내</span>`;
+}
+
+// ─── STEP RENDERERS ──────────────────────────────────────
+function s0() {
+  const savedUrl = D('instaProfileUrl'); const savedInsta = D('insta');
+  const hasRes = savedInsta && savedUrl;
+  return `
+    <div class="step-hd">
+      <div class="step-tag">STEP 1 / 6</div>
+      <div class="step-ttl">인플루언서 기본 정보</div>
+      <div class="step-dsc">컨택할 인플루언서의 기본 정보를 입력해주세요.</div>
+    </div>
+    ${guide('인스타그램 프로필에서 릴스 조회수(1만 이상 안정적), 팔로워 타겟(자영업자), 콘텐츠 품질을 먼저 확인하세요. 컨택 전 <a href="https://drive.google.com/drive/folders/1Yqf0Ar0hPcDPlr0PRhqbSX_319yfadgM" target="_blank">구글 드라이브 제휴 폴더</a>에 해당 인플루언서 폴더를 먼저 생성합니다.')}
+    <div class="field">
+      <label>인스타그램 URL 붙여넣기 <span style="color:var(--text3);font-weight:400;font-size:12px">(계정명 자동 추출)</span></label>
+      <div class="url-wrap">
+        <input class="url-inp" id="instaUrlInput" type="text" placeholder="https://www.instagram.com/username" value="${savedUrl}"
+          onkeydown="if(event.key==='Enter')applyInstaUrl()"
+          oninput="if(!this.value)document.getElementById('urlRes').style.display='none'" />
+        <button class="url-btn" onclick="applyInstaUrl()">${I.arR}</button>
+      </div>
+      <div class="url-res" id="urlRes" style="display:${hasRes?'flex':'none'}">
+        ${I.check}<span><strong>${savedInsta}</strong> 계정명 자동 입력 완료. 팔로워 수는 직접 확인 후 입력해주세요.</span>
+        ${savedUrl ? `<a href="${savedUrl}" target="_blank">프로필 열기 ${I.ext}</a>` : ''}
+      </div>
+    </div>
+    <div class="sec-lbl">인플루언서 정보</div>
+    ${fld('인플루언서명', true, 'name', 'text', '예) 장사는빡사장')}
+    <div class="frow">
+      ${fld('인스타그램 계정', false, 'insta', 'text', '@account')}
+      ${fld('팔로워 수', false, 'followers', 'text', '예) 65만')}
+    </div>
+    <div class="field">
+      <label>인플루언서 유형 <span class="req">*</span></label>
+      <div class="chips">
+        ${chip('type','비가맹점','비가맹점')}${chip('type','가맹점','가맹점 (페이히어 사용 중)')}
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="sec-lbl">캠페인 정보</div>
+    <div class="field">
+      <label>홍보 상품 <span class="req">*</span></label>
+      <div class="chips">
+        ${chip('product','카드단말기','카드단말기')}
+        ${chip('product','테이블오더','테이블오더')}
+        ${chip('product','에이전시','에이전시')}
+        ${chip('product','기타','기타 (직접입력)')}
+      </div>
+      <div id="etcWrap" style="margin-top:9px;display:${D('product')==='기타'?'block':'none'}">
+        <input type="text" data-field="productEtc" value="${D('productEtc')}" placeholder="홍보 상품을 직접 입력해주세요" oninput="setData('productEtc',this.value)" />
+      </div>
+    </div>
+    ${fld('담당자 이름', true, 'manager', 'text', '예) 오한나')}
+  `;
+}
+
+function s1() {
+  const fri = calcFriday(D('payDate'));
+  return `
+    <div class="step-hd">
+      <div class="step-tag">STEP 2 / 6</div>
+      <div class="step-ttl">업로드 일정 & 광고비 확정</div>
+      <div class="step-dsc">인플루언서와 협의된 내용을 입력하세요.</div>
+    </div>
+    ${guide('2차 제안 메일로 광고 단가와 세부 일정을 확정합니다. 업로드 일정은 최소 <strong>일주일 전에 협의 완료</strong>해야 하며, 광고비는 <strong>업로드 이후 30일 이내</strong> 지급 예정임을 인플루언서에게 안내하세요.')}
+    <div class="sec-lbl">일정</div>
+    <div class="frow">
+      ${fld('희망 업로드일', true, 'uploadDate', 'date', '')}
+      <div class="field">
+        <label>예상 광고비 지급일 <span class="opt">(선택)</span></label>
+        <input type="date" data-field="payDate" value="${D('payDate')}"
+          oninput="setData('payDate',this.value);updatePayHint(this.value)" />
+        <div class="hint" id="payHint" style="display:${fri?'flex':'none'}">
+          ${I.info}<span>지출결의서 상신 완료 기한: <strong>${fri||''}(금) 오전</strong> 이내</span>
+        </div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="sec-lbl">비용 & 콘텐츠</div>
+    ${fld('광고비 (VAT 포함)', true, 'fee', 'text', '예) 770,000')}
+    <div class="field">
+      <label>콘텐츠 형태 <span class="req">*</span></label>
+      <div class="chips">
+        ${chip('ctype','릴스','릴스 1편')}${chip('ctype','릴스+숏츠','릴스 + 유튜브 숏츠')}${chip('ctype','기타','기타')}
+      </div>
+    </div>
+    ${fld('콘텐츠 주제 및 방향', false, 'topic', 'textarea', '예) 테이블오더 기반 네이버 플레이스 마케팅')}
+    <hr class="divider">
+    <div class="sec-lbl">계약 유형</div>
+    <div class="field">
+      <div class="chips">
+        ${chip('infType','개인사업자','개인사업자')}${chip('infType','프리랜서','프리랜서 (원천징수 3.3%)')}
+      </div>
+    </div>
+    ${fld('인플루언서 이메일', true, 'infEmail', 'email', '계약서 발송용 이메일')}
+  `;
+}
+
+function s2() {
+  return `
+    <div class="step-hd">
+      <div class="step-tag">STEP 3 / 6</div>
+      <div class="step-ttl">일반 품의서 상신</div>
+      <div class="step-dsc">제휴 확정 후 <strong>3일 이내</strong> 완료하세요.</div>
+    </div>
+    ${guide('아마란스에서 [일반 품의서]를 작성하고 상신합니다. 금액 및 업로드 일정을 정확히 기재하고, 수신 부서에 <strong>Finance · Marketing</strong>을 포함하세요.')}
+    <div class="cl">
+      ${ci('proposal','일반 품의서 상신 완료','아마란스 → [일반 품의서] 작성 및 상신')}
+    </div>
+    ${fld('품의서 번호', false, 'proposalNo', 'text', '예) Content Part-2025.09-0014')}
+    <div class="notice">${I.warn} 제휴 확정 후 <strong>3일 이내</strong> 상신이 완료되어야 이후 지출결의서 작성이 가능합니다.</div>
+  `;
+}
+
+function s3() {
+  return `
+    <div class="step-hd">
+      <div class="step-tag">STEP 4 / 6</div>
+      <div class="step-ttl">모두싸인 계약 & 인감 요청</div>
+      <div class="step-dsc">제휴 확정 후 <strong>3~5일 이내</strong> 완료하세요.</div>
+    </div>
+    ${guide('<strong>①</strong> 광고 출연 계약서(사본) 수정 후 모두싸인에 업로드. 서명자: 페이히어 마컴 디비전 + 인플루언서 이메일. <strong>②</strong> 아마란스에서 법인/사용인감 요청서 상신. <strong>③</strong> 완료 후 <code style="background:#EFF6FF;padding:1px 5px;border-radius:3px">finance@payhere.in</code> 포워딩 + Slack #finance @성태님 노티.')}
+    <div class="cl">
+      ${ci('contract','모두싸인 계약서 발송','광고 출연 계약서(사본) → 인플루언서 이메일로 서명 요청 / 서명기한: 14~30일', [
+        {label:'출연 계약서 다운로드', url:'https://docs.google.com/document/d/1jCNFoItkxxuvFAErozHkPKA7iR49AAFV/edit?usp=sharing&ouid=101472685676402988960&rtpof=true&sd=true'},
+        {label:'모두싸인 바로가기', url:'https://app.modusign.co.kr/esign/documents/documents'},
+      ])}
+      ${ci('stamp','인감 요청서 상신','아마란스 → [법인/사용인감 요청서] 상신 (매일 오후 4시 일괄 처리)', [
+        {label:'아마란스 바로가기', url:'https://team.payhere.in/#/'},
+      ])}
+      ${ci('finance','파이낸스 포워딩 완료','finance@payhere.in 메일 전달 + Slack #finance @성태님 노티')}
+    </div>
+    <div class="notice">${I.warn} 날인 상신은 <strong>매일 오후 4시</strong>에 일괄 진행됩니다.</div>
+  `;
+}
+
+function s4() {
+  return `
+    <div class="step-hd">
+      <div class="step-tag">STEP 5 / 6</div>
+      <div class="step-ttl">콘텐츠 최종 업로드 확인</div>
+      <div class="step-dsc">업로드 완료 후 지출결의서 준비를 시작합니다.</div>
+    </div>
+    ${guide('인스타그램에서 업로드된 콘텐츠를 확인합니다. <strong>브랜디드 콘텐츠 레이블</strong>(유료 파트너십)이 정상 표시되는지 확인 필수. 최종본·원본·클린본 총 3개 파일을 요청하고 구글 드라이브에 업로드하세요.')}
+    <div class="cl">
+      ${ci('upload','인스타그램 업로드 확인','브랜디드 콘텐츠 레이블 정상 표시 여부 확인')}
+      ${ci('files','영상 파일 수령 & 드라이브 업로드','최종본 / 원본 / 클린본 3개 파일 요청 후 구글 드라이브 저장')}
+      ${ci('modusign','모두싸인 계약서류 드라이브 업로드','날인본 + 감사추적인증서 다운로드 후 저장')}
+    </div>
+    <hr class="divider">
+    ${fld('실제 업로드 날짜', false, 'actualUpload', 'date', '')}
+    ${fld('콘텐츠 링크', false, 'contentLink', 'text', 'https://www.instagram.com/reel/...')}
+  `;
+}
+
+function s5() {
+  const isFreelance = D('infType') === '프리랜서';
+  return `
+    <div class="step-hd">
+      <div class="step-tag">STEP 6 / 6</div>
+      <div class="step-ttl">지출결의서 상신</div>
+      <div class="step-dsc">지급일 기준 <strong>최소 7일 전</strong>에 완료해야 합니다.</div>
+    </div>
+    ${guide('세금계산서 수신 후 지출결의서를 상신합니다. 세금계산서 요청 메일은 <code style="background:#EFF6FF;padding:1px 5px;border-radius:3px">tax-marcom@payhere.in</code>으로 발송하세요. 첨부: 통장사본 + 사업자등록증 (프리랜서는 신분증+통장사본).')}
+    <div class="cl">
+      ${ci('tax','세금계산서 수령','tax-marcom@payhere.in 수신 확인 (입금일 7~10일 전 요청)')}
+      ${ci('expense', isFreelance ? '인건비 지급신청서 상신' : '지출결의서 상신 완료', isFreelance ? '아마란스 → 인건비 지급신청서 (소득구분: 사업소득)' : '아마란스 → 일반 지출결의서 상신')}
+    </div>
+    <div class="notice">${I.warn} ${isFreelance ? '프리랜서의 경우 <strong>원천징수 3.3%</strong> 제외 후 지급됨을 사전에 안내하세요.' : '사업 소득은 <strong>매달 10일(급여일)</strong>에 맞춰 지급됩니다.'}</div>
+    <hr class="divider">
+    ${fld('실제 지급일', false, 'paidDate', 'date', '')}
+    ${fld('메모 / 특이사항', false, 'memo', 'textarea', '성과, 특이사항, 다음에 참고할 내용 등')}
+  `;
+}
+
+function getNotionTxt() {
+  const d = getActive()?.data || {};
+  const chk = id => C(id) ? '✅' : '⬜';
+  const prod = d.product === '기타' ? (d.productEtc || '기타') : (d.product || '—');
+  return `[인플루언서 제휴] ${d.name || '—'}
+===========================
+📌 기본 정보
+• 인플루언서명: ${d.name || '—'}
+• 인스타그램: ${d.insta || '—'}
+• 팔로워: ${d.followers || '—'}
+• 유형: ${d.type || '—'}
+• 홍보 상품: ${prod}
+• 담당자: ${d.manager || '—'}
+
+📅 일정 & 비용
+• 업로드 예정일: ${d.uploadDate || '—'}
+• 실제 업로드일: ${d.actualUpload || '—'}
+• 광고비 (VAT포함): ${d.fee ? d.fee + '원' : '—'}
+• 예상 광고비 지급일: ${d.payDate || '—'}
+• 실제 지급일: ${d.paidDate || '—'}
+• 콘텐츠 형태: ${d.ctype || '—'}
+• 콘텐츠 주제: ${d.topic || '—'}
+• 콘텐츠 링크: ${d.contentLink || '—'}
+
+📄 계약 정보
+• 계약 유형: ${d.infType || '—'}
+• 인플루언서 이메일: ${d.infEmail || '—'}
+• 품의서 번호: ${d.proposalNo || '—'}
+
+✅ 진행 체크리스트
+${chk('proposal')} 일반 품의서 상신
+${chk('contract')} 모두싸인 계약서 발송
+${chk('stamp')} 인감 요청서 상신
+${chk('finance')} 파이낸스 포워딩
+${chk('upload')} 업로드 확인
+${chk('files')} 영상 파일 수령 & 드라이브 업로드
+${chk('modusign')} 계약서류 드라이브 업로드
+${chk('tax')} 세금계산서 수령
+${chk('expense')} 지출결의서 상신
+
+📝 메모
+${d.memo || '—'}`;
+}
+
+function sDone() {
+  const d = getActive()?.data || {};
+  const prod = d.product === '기타' ? (d.productEtc || '기타') : (d.product || '—');
+  const ntxt = getNotionTxt();
+  return `
+    <div class="done-wrap">
+      <div class="done-ic">${I.check}</div>
+      <div class="done-ttl">제휴 프로세스 완료! 🎉</div>
+      <div class="done-sub">모든 단계가 기록되었습니다.<br>아래 내용을 복사해서 Notion에 붙여넣으세요.</div>
+    </div>
+    <div class="notion-card">
+      <div class="notion-hd">${I.notion}<span>[인플루언서 제휴] ${d.name || '—'}</span><span class="nbadge">Notion 붙여넣기용</span></div>
+      <div class="nrow"><span class="nkey">인플루언서</span><span class="nval">${d.name || '—'} ${d.insta ? '('+d.insta+')' : ''}</span></div>
+      <div class="nrow"><span class="nkey">홍보 상품</span><span class="nval">${prod} · ${d.ctype || '—'}</span></div>
+      <div class="nrow"><span class="nkey">광고비</span><span class="nval">${d.fee ? d.fee + '원 (VAT포함)' : '—'}</span></div>
+      <div class="nrow"><span class="nkey">업로드일</span><span class="nval">${d.uploadDate || '—'}</span></div>
+      <div class="nrow"><span class="nkey">담당자</span><span class="nval">${d.manager || '—'}</span></div>
+      <div class="nrow"><span class="nkey">상태</span><span class="nval"><span class="nval done">✅ 완료</span></span></div>
+    </div>
+    <div class="copy-blk" id="ntxt">${ntxt}</div>
+    <button class="btn-copy" id="cpyBtn" onclick="doCopy()">
+      ${I.copy} Notion에 복사하기
+    </button>
+    <div class="act-row">
+      <button class="btn-2nd" onclick="showDashboard()">${I.arL} 목록으로</button>
+      <button class="btn-2nd" onclick="goStep(0)">${I.refresh} 내용 수정</button>
+    </div>
+  `;
+}
+
+function doCopy() {
+  const text = document.getElementById('ntxt')?.textContent || '';
+  navigator.clipboard.writeText(text).then(() => {
+    const b = document.getElementById('cpyBtn');
+    b.classList.add('copied'); b.innerHTML = I.check + ' 복사 완료!';
+    setTimeout(() => { b.classList.remove('copied'); b.innerHTML = I.copy + ' Notion에 복사하기'; }, 2500);
+  }).catch(() => {
+    const r = document.createRange(); r.selectNode(document.getElementById('ntxt'));
+    window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+    document.execCommand('copy'); alert('복사되었습니다!');
+  });
+}
+
+const RENDERERS = [s0, s1, s2, s3, s4, s5];
+
+function renderWizard() {
+  const p = getActive();
+  if (!p) { showDashboard(); return; }
+  const step = p.step;
+  const isDone = step >= STEPS.length;
+  const name = p.data?.name || '새 제휴';
+
+  // header
+  document.getElementById('hdRight').innerHTML = `
+    <span style="font-size:13px;color:var(--text2)">자동저장</span>
+    <div class="autosave-badge" id="saveBadge">${I.save} ${timeAgo(p.updatedAt)}</div>
+    <button class="btn-sm" onclick="showDashboard()">← 목록</button>`;
+
+  let stepper = '';
+  if (!isDone) {
+    const nodes = STEPS.map((s, i) => {
+      const cls = i < step ? 'done' : i === step ? 'active' : '';
+      const circ = i < step ? I.check : (i+1);
+      return `<div class="step-node ${cls}" onclick="if(${i}<=${step})goStep(${i})">
+        <div class="step-circ">${circ}</div>
+        <div class="step-lbl">${s.short}</div>
+      </div>`;
+    });
+    const lines = STEPS.slice(0,-1).map((_,i) =>
+      `<div class="step-line ${i < step ? 'done' : ''}"></div>`
+    );
+    const interleaved = nodes.reduce((a,n,i) => i < lines.length ? [...a, n, lines[i]] : [...a, n], []);
+    const pct = Math.round((step / STEPS.length) * 100);
+    stepper = `<div class="stepper">
+      <div class="step-track">${interleaved.join('')}</div>
+      <div class="step-info">
+        <span class="step-inf-l"><strong>${name}</strong> · ${STEPS[step].label}</span>
+        <span class="step-pct">${pct}%</span>
+      </div>
+    </div>`;
+  }
+
+  const bodyHtml = isDone ? sDone() : RENDERERS[step]();
+
+  const nav = isDone ? '' : `<div class="nav">
+    ${step > 0 ? `<button class="btn-p" onclick="prevStep()">${I.arL} 이전</button>` : '<div></div>'}
+    <div class="nav-ctr">
+      <span class="nav-cnt">${step+1} / ${STEPS.length}</span>
+      <button class="btn-n ${step===STEPS.length-1?'green-btn':''}" onclick="nextStep()">
+        ${step===STEPS.length-1 ? I.check+' 완료' : '다음 단계 '+I.arR}
+      </button>
+    </div>
+  </div>`;
+
+  document.getElementById('app').innerHTML = `<div class="wz-wrap">
+    <div class="back-bar">
+      <button class="btn-back" onclick="showDashboard()">${I.arL} 목록으로 돌아가기</button>
+    </div>
+    ${stepper}
+    <div class="card">${bodyHtml}${nav}</div>
+  </div>`;
+
+  // restore checks
+  Object.keys(p.checks || {}).forEach(id => {
+    if (!p.checks[id]) return;
+    const el = document.getElementById('ci_' + id);
+    if (el) { el.classList.add('on'); const sv = el.querySelector('.cbox svg'); if(sv) sv.style.display='block'; }
+  });
+  // restore chips
+  ['type','product','ctype','infType'].forEach(g => {
+    const v = p.data?.[g];
+    if (!v) return;
+    const c = document.querySelector(`[data-group="${g}"][data-val="${v}"]`);
+    if (c) c.classList.add('on');
+  });
+  // etc wrap
+  const ew = document.getElementById('etcWrap');
+  if (ew) ew.style.display = p.data?.product === '기타' ? 'block' : 'none';
+}
+
+function goStep(n) {
+  collectFields();
+  const p = getActive(); if (!p) return;
+  p.step = n;
+  scheduleSave();
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextStep() {
+  collectFields();
+  const p = getActive(); if (!p) return;
+  const prevStep = p.step;
+  if (p.step < STEPS.length) { p.step++; }
+  if (p.data?.name) p.name = p.data.name;
+  const stepName = STEPS[prevStep]?.label || '';
+  saveNow(`${stepName} 임시저장 완료`);
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevStep() {
+  collectFields();
+  const p = getActive(); if (!p) return;
+  if (p.step > 0) p.step--;
+  saveNow('임시저장 완료');
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── MAIN RENDER ─────────────────────────────────────────
+function render() {
+  if (view === 'wizard') renderWizard();
+  else renderDashboard();
+}
+
+loadDB();
+render();
+</script>
+</body>
+</html>
